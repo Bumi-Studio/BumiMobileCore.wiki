@@ -1,4 +1,6 @@
-﻿# 💰 Currency Module – BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 💰 Currency Module – Bumi Mobile Core
 
 The `Currency` module handles virtual currency systems like coins, gems, etc., with full support for saving, loading,
 and event callbacks.  
@@ -20,19 +22,16 @@ It is flexible, efficient, and easy to integrate into any Unity game.
 ## ⚙️ How to Use
 
 ### 1. Initialize at startup:
-
 ```csharp
 CurrencyController.Init(currencyDatabase);
 ```
 
 ### 2. Get current amount:
-
 ```csharp
 int coins = CurrencyController.Get(CurrencyType.Coin);
 ```
 
 ### 3. Check if user has enough
-
 ```csharp
 if (CurrencyController.HasAmount(CurrencyType.Gem, 10))
 {
@@ -41,7 +40,6 @@ if (CurrencyController.HasAmount(CurrencyType.Gem, 10))
 ```
 
 ### 4. Add, Set, or Subtract:
-
 ```csharp
 CurrencyController.Add(CurrencyType.Coin, 50);
 CurrencyController.Set(CurrencyType.Gem, 100);
@@ -49,7 +47,6 @@ CurrencyController.Substract(CurrencyType.Coin, 25);
 ```
 
 ### 5. Listen to currency changes:
-
 ```csharp
 CurrencyController.SubscribeGlobalCallback(OnCurrencyChanged);
 
@@ -60,7 +57,6 @@ void OnCurrencyChanged(Currency currency, int difference)
 ```
 
 #### To stop listening:
-
 ```csharp
 CurrencyController.UnsubscribeGlobalCallback(OnCurrencyChanged);
 ```

@@ -8,12 +8,18 @@ Welcome to the documentation for **BumiMobileCore**, a modular Unity toolkit des
 
 - [Audio](./Audio)
 - [Currency](./Currency)
-- [Save](./Save)
-- [UI](./UI)
-- [Pool](./Pool)
+- [Defines](./Defines)
+- [Haptic](./Haptic)
 - [Initializer](./Initializer)
+- [Inspector](./Inspector)
+- [Monetization](./Monetization)
+- [NativeShare](./NativeShare)
+- [Pool](./Pool)
+- [Reward](./Reward)
+- [Save](./Save)
 - [Skins](./Skins)
 - [Tween](./Tween)
+- [UI](./UI)
 
 ---
 
