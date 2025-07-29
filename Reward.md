@@ -18,17 +18,6 @@ The **Reward** module is a flexible reward system that allows grouping and apply
 
 ---
 
-## 📁 Folder Structure
-
-```
-Reward/
-├── Reward.cs                # Base class for all reward logic
-├── RewardsHolder.cs         # Component that manages multiple rewards
-├── TimerRewardsHolder.cs    # Special holder that uses a countdown timer
-```
-
----
-
 ## 🛠️ Usage Guide
 
 ### 🧱 Create a Reward

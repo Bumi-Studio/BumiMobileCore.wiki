@@ -18,27 +18,6 @@ The **UI** module is a complete navigation and UI management system for Unity. I
 
 ---
 
-## 📁 Folder Structure
-
-```
-UI/
-├── Scripts/
-│   ├── UIController.cs             # Central UI handler
-│   ├── UIPage.cs                   # UI Page logic and transitions
-│   ├── IPopupWindow.cs             # Popup interface
-│   ├── UIUtils.cs                  # Utilities for UI processing
-│   ├── FloatingCloud.cs            # Optional animated UI cloud
-│   ├── FloatingCloudSettings.cs    # Config for cloud behavior
-│   ├── NotchSafeArea.cs            # SafeArea support for notched devices
-│   ├── Helpers/                    # UI layout and animation helpers
-│   ├── Overlay/                    # Overlay visual layer tools
-│   ├── Components/                 # Reusable UI components
-│   ├── World Space UI/             # 3D UI elements (name tags, health bars)
-│   └── Editor/                     # Custom inspector editors
-```
-
----
-
 ## 🛠️ Usage Guide
 
 ### 📄 Create a UI Page
