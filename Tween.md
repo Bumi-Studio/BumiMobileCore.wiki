@@ -1,4 +1,6 @@
-﻿# 🎞️ Tween Module - BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 🎞️ Tween Module - BumiMobileCore
 
 The **Tween** module is a lightweight and extensible tweening system for Unity. It allows smooth value interpolation and animations using custom easing functions and a modular design. It's ideal as a customizable, DOTween-like alternative.
 

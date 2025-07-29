@@ -1,4 +1,6 @@
-﻿# 🧩 Pool Module - BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 🧩 Pool Module - BumiMobileCore
 
 The **Pool** module provides a centralized, reusable, and memory-efficient object pooling system. It helps reduce instantiation overhead by reusing GameObjects, particularly useful for repeated objects like bullets, particles, effects, enemies, etc.
 

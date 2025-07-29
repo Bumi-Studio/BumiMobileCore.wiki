@@ -1,4 +1,6 @@
-﻿# 🧩 Reward Module - BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 🧩 Reward Module - BumiMobileCore
 
 The **Reward** module is a flexible reward system that allows grouping and applying multiple rewards through a central handler. It supports extension via abstract base classes and works seamlessly with buttons, IAP, ads, or timers.
 

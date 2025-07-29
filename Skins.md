@@ -1,4 +1,6 @@
-﻿# 🎨 Skins Module - BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 🎨 Skins Module - BumiMobileCore
 
 The **Skins** module provides a flexible and extensible system to manage unlockable and selectable skins (characters, themes, models, etc.) in your game. It supports saving, global skin rules, UI selection, and reward-based unlocking.
 

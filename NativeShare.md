@@ -1,4 +1,6 @@
-﻿# 🧩 NativeShare Module - BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 🧩 NativeShare Module - BumiMobileCore
 
 The **NativeShare** module allows you to share text, images, and files using the device's native sharing system (Android and iOS). It's useful for inviting friends, sharing achievements, or promoting the app through social media and messaging apps.
 

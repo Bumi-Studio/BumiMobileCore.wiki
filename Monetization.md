@@ -1,4 +1,6 @@
-﻿# 🧩 Monetization Module - BumiMobileCore
+﻿[⬅ Back to Home](./Home)
+
+# 🧩 Monetization Module - BumiMobileCore
 
 The **Monetization** module provides a modular and unified system for handling in-game monetization, including **advertisements** and **in-app purchases (IAP)**. It supports multiple ad providers, reward-based ads, and an extensible IAP setup with optional dummy modes for testing.
 
