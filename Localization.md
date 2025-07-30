@@ -21,29 +21,6 @@ The **Localization** module provides an extensible and editor-friendly system fo
 
 ---
 
-## 📁 Folder Structure
-
-```
-Localization/
-├── LanguageType.cs                   # Enum list of supported languages
-├── Sheet.cs                          # Holds Google Sheet sync info
-├── LocalizationSettings.cs          # ScriptableObject storing all localized data
-├── LocalizationController.cs        # Runtime logic for accessing translations
-├── LocalizationSync.cs              # Downloads and processes sheet data
-├── LocalizationInitModule.cs        # Auto initialization module
-├── LocalizedText.cs                 # For Unity UI Text
-├── LocalizedTextMeshPro.cs          # For TextMeshPro components
-├── LocalizedDropdown.cs             # For Dropdowns with localized options
-├── Editor/
-│   ├── LocalizationSettingsEditor.cs
-│   ├── DropdownEditor.cs
-│   ├── TextEditor.cs
-│   ├── LocalizationSyncEditor.cs
-│   └── EditorActions.cs
-```
-
----
-
 ## 🛠️ Usage Guide
 
 ### 🌐 Setup Languages
