@@ -20,6 +20,7 @@ Welcome to the documentation for **BumiMobileCore**, a modular Unity toolkit des
 - [Skins](./Skins)
 - [Tween](./Tween)
 - [UI](./UI)
+- [Localization](./Localization)
 
 ---
 
