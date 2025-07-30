@@ -1,3 +1,5 @@
+[⬅ Back to Home](./Home)
+
 # 🧩 Localization Module - BumiMobileCore
 
 The **Localization** module provides an extensible and editor-friendly system for localizing text, UI elements, and dropdowns. It supports syncing from Google Sheets, runtime switching of languages, and integration with TextMeshPro components.
