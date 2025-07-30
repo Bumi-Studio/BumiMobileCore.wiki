@@ -21,6 +21,7 @@ Welcome to the documentation for **BumiMobileCore**, a modular Unity toolkit des
 - [Tween](./Tween)
 - [UI](./UI)
 - [Localization](./Localization)
+- [PushNotification](./PushNotification)
 
 ---
 
