@@ -1,116 +1,221 @@
-# 🧩 Notification Module - BumiMobileCore
+[⬅ Back to Home](./Home)
 
-The **Notification** module provides a simple and unified API for scheduling local notifications on **Android** and **iOS**. It handles permission requests, notification channels, and timing logic including daily reminders, delays, and scheduled dates.
+# 📬 Push Notification Module
 
----
-
-## 🚀 Features
-
-- Cross-platform support (Android + iOS)
-- Schedule notifications:
-  - After a specific time
-  - At a specific date and time
-  - Repeating daily notifications
-- Safe scheduling with auto-spacing to avoid conflict
-- Auto-request notification permissions
-- Default notification channel setup (Android)
-- Integration via `NotificationManager` and `NotificationInitModule`
+The **Push Notification** module (`com.bumimobile.pushnotification`) provides a data-driven push notification system for Unity projects with template-based configuration and automatic deduplication.
 
 ---
 
+## ✨ Features
 
-## 🛠️ Usage Guide
-
-### 🔔 Schedule a Daily Notification
-
-```csharp
-NotificationManager.ScheduleDailyNotification(
-    title: "Come Back!", 
-    text: "Your bonus is ready!", 
-    hour: 10, 
-    minute: 0);
-```
-
-You can optionally delay the start with `startFrom`:
-
-```csharp
-NotificationManager.ScheduleDailyNotification(
-    "Tomorrow Reminder", "See you!", 16, 0, startFrom: DateTime.Today.AddDays(1));
-```
+- **Template-Based Configuration** – ScriptableObject templates for notification setup
+- **Predefined Notification Types** – Daily retention, re-engagement, event announcements, and more
+- **Rule-Driven Scheduling** – Cooldowns, trigger constraints, and targeting rules
+- **Automatic Deduplication** – Handles duplicate notifications intelligently
+- **Cross-Platform Support** – Android and iOS via Unity Mobile Notifications
+- **Flexible Triggers** – Daily at specific time, inactivity threshold, level stuck, feature events, and competition lifecycle
+- **Auto-Initialization** – Integrates with BumiMobile initializer system
 
 ---
 
-### ⏱️ Schedule After X Hours
+## 🚀 Installation
 
-```csharp
-NotificationManager.ScheduleNotificationAfterHours(
-    "Break Time", "Time to rest your eyes!", 2);
+### Via Package Manager
+
+1. Install Unity Mobile Notifications package (2.4.1+)
+2. Open `Window ▸ Bumi Mobile Core ▸ Package Manager`
+3. Find **Push Notification** and click **Install**
+
+### Via Manifest
+
+```json
+{
+  "dependencies": {
+    "com.bumimobile.pushnotification": "https://github.com/Bumi-Studio/BumiMobileCore.git?path=Packages/com.bumimobile.pushnotification#pushnotification-v0.2.3"
+  }
+}
 ```
 
 ---
 
-### 📅 Schedule at Specific Date/Time
+## ⚙️ Setup
+
+### 1. Create Notification Templates
+
+1. Right-click in Project window
+2. `Create ▸ BumiMobile ▸ Push Notifications ▸ Notification Template`
+3. Configure:
+   - **Type**: Daily retention, re-engagement, etc.
+   - **Message**: Title, body, call-to-action
+   - **Rules**: Max per period, cooldown hours
+   - **Trigger**: Time, conditions, constraints
+
+Templates auto-populate with defaults based on type.
+
+### 2. Create Notification Catalog
+
+1. `Create ▸ BumiMobile ▸ Push Notifications ▸ Notification Catalog`
+2. Save in `Resources` folder (e.g., `Assets/Resources/NotificationTemplateCatalog.asset`)
+3. Add templates to the catalog list
+
+### 3. Create Notification Settings
+
+1. `Create ▸ BumiMobile ▸ Push Notifications ▸ Notification Settings`
+2. Assign catalog to `Template Catalog` field
+3. Configure options:
+   - **Schedule On Init**: Auto-schedule after permissions
+   - **Enable Deduplication**: Handle duplicate notifications (default: enabled)
+
+### 4. Hook into Initialization
+
+1. Open `ProjectInitSettings`
+2. Assign `NotificationSettings` to Notification Module's Settings field
+
+---
+
+## � Usage
+
+### Schedule All Notifications
 
 ```csharp
-NotificationManager.ScheduleNotificationAtDate(
-    "Event Reminder", "Live event starts now!", new DateTime(2025, 12, 24, 18, 0, 0));
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+    void Start()
+    {
+        var context = new NotificationScheduleContext
+        {
+            LastLogin = DateTime.Now.AddDays(-2),
+            HasLoggedInToday = false,
+            DailyRewardClaimedToday = false
+        };
+
+        NotificationManager.ScheduleAllNotifications(context);
+    }
+}
+```
+
+### Schedule Specific Notification
+
+```csharp
+// Schedule a notification at specific time
+NotificationManager.ScheduleNotification(
+    NotificationType.DailyRetention,
+    DateTime.Now.AddHours(24),
+    repeatDaily: true
+);
+```
+
+### Control Deduplication
+
+```csharp
+// Disable deduplication
+NotificationManager.SetDeduplicationEnabled(false);
+
+// Check if enabled
+bool isEnabled = NotificationManager.IsDeduplicationEnabled();
 ```
 
 ---
 
-### 🛡️ Safe Scheduling (No Overlap)
+## � Deduplication System
 
-Use `SafeScheduleNotification()` to avoid overlapping:
+Automatically handles multiple notifications of the same type scheduled at the same time.
 
-```csharp
-NotificationManager.SafeScheduleNotification(
-    "Stage Bonus", "You've earned a reward!", DateTime.Now.AddHours(1));
-```
+### How It Works
 
-This will push the notification later if needed to avoid conflict (min 4 hours apart).
+- **Same-Time Detection**: Notifications within 5 minutes are considered duplicates
+- **Minimum Interval**: Notifications 4+ hours apart are not deduplicated
+- **Random Selection**: One notification randomly stays at original time
+- **Sequential Rescheduling**: Others rescheduled to +1, +2, +3 days, etc.
 
----
+### Example
 
-### 📋 Batch Scheduling
+**Input:**
+- 4 `DailyRetention` notifications at 10:00 AM
 
-```csharp
-NotificationManager.ScheduleAllNotifications();
-NotificationManager.ScheduleSafeAllNotifications(); // if multiple with delay control
-```
+**Output:**
+- One stays at 10:00 AM (randomly selected)
+- Others: 10:00 AM +1 day, +2 days, +3 days
 
----
+### Configuration
 
-## 🔧 Initialization
-
-No setup needed. `NotificationInitModule` will:
-
-- Request permissions automatically on Android/iOS
-- Register the default notification channel on Android (`default_channel`)
-- Cancel all previous scheduled notifications on startup
-
-Make sure the module is included in your project initializer.
-
----
-
-## ✅ Quick Snippets
+Toggle in `NotificationSettings` Inspector or via code:
 
 ```csharp
-// Schedule daily reminder at 8AM
-NotificationManager.ScheduleDailyNotification("Daily Bonus", "Claim now!", 8, 0);
+NotificationManager.SetDeduplicationEnabled(false);
+```
 
-// After 3 hours
-NotificationManager.ScheduleNotificationAfterHours("Rest Reminder", "Time to relax!", 3);
+The system logs all deduplication actions for debugging.
 
-// Exact time on a date
-DateTime eventTime = new DateTime(2025, 8, 1, 12, 0, 0);
-NotificationManager.SafeScheduleNotification("Launch Alert", "Game launching now!", eventTime);
+---
+
+## 📋 Notification Schedule Context
+
+Provide context to control notification scheduling:
+
+```csharp
+var context = new NotificationScheduleContext
+{
+    Now = DateTime.Now,
+    LastLogin = DateTime.Now.AddDays(-3),
+    HasLoggedInToday = false,
+    LevelStuckSince = DateTime.Now.AddHours(-30),
+    DailyRewardClaimedToday = false,
+    HasInteractedWithLatestFeature = false,
+    FeatureLaunchTime = DateTime.Now.AddMinutes(60),
+    CompetitionStartTime = DateTime.Now.AddDays(1),
+    CompetitionEndTime = DateTime.Now.AddDays(8)
+};
+
+NotificationManager.ScheduleAllNotifications(context);
 ```
 
 ---
 
-## 📌 Notes
+## 📝 Notification Types
 
-- Android icons (`SmallIcon`, `LargeIcon`) must exist in your `res/drawable` directory.
-- iOS permission request happens at first launch via `RequestAuthorization()`.
-- Notifications on iOS must be tested on a real device (not in editor/simulator).
-- You can combine this system with reward/timer systems for "come back" logic.
+Built-in notification types:
+
+- **DailyRetention** – Daily reminders for active players
+- **Reengagement** – Re-engage inactive players (72h threshold)
+- **MotivateLevelProgression** – Encourage progression after consecutive play
+- **RewardReminder** – Remind about unclaimed rewards
+- **FeatureAnnouncement** – Announce new features/events
+- **SocialCompetition** – Competition start and last-call reminders
+
+---
+
+## 🎯 Trigger Types
+
+- **DailyAtLocalTime** – Schedule at specific hour/minute in timezone
+- **InactivityThreshold** – Trigger after X hours of inactivity
+- **LevelStuck** – Trigger when stuck on level for X hours
+- **FeatureEvent** – Trigger when feature launches
+- **CompetitionLifecycle** – Trigger at competition start/end
+
+---
+
+## ⚠️ Platform Notes
+
+### Android
+
+- Default channel `"default_channel"` auto-registered
+- Icons must exist in `res/drawable`
+- Permissions requested automatically
+
+### iOS
+
+- Permission requested on first launch
+- Must test on real device (not simulator)
+- Calendar and time interval triggers supported
+
+---
+
+## 🔗 Related
+
+- [Core Module](./Core)
+- [Installation Guide](./Installation)
+- [Home](./Home)
+
