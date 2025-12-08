@@ -1,16 +1,4 @@
-﻿[⬅ Back to Home](./Home)
-
-# 🚀 Initializer Module
-
-The `Initializer` module is the main bootstrapper for BumiMobileCore.  
-It ensures your project’s base systems are initialized before anything else.
-
----
-
-## ✅ Features
-
-- Auto-initializes `ProjectInitSettings` and base references
-- Ensures only one `Initializer` instance exists
+﻿- Ensures only one `Initializer` instance exists
 - Supports Input System or Legacy Input automatically
 - 💡 Automatically instantiates itself if missing from scene (no Resources folder needed)
 - Optional manual activation mode for custom flow

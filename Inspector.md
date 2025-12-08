@@ -2,6 +2,8 @@
 
 # 🧩 Inspector Module - BumiMobileCore
 
+> **Note:** Inspector is now part of the [Core](./Core) package (`com.bumimobile.core`).
+
 The **Inspector** module in BumiMobileCore provides a set of custom attributes and editor tools to enhance and organize Unity's default Inspector. It's a lightweight and integrated alternative to tools like Odin Inspector.
 
 ---
